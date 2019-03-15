@@ -292,7 +292,8 @@ class MyDev(object):
 
             # Junos 14.1RX does not support json so let's go with XML here
 
-            if int(version[0]) <= 14 and int(version[1]) <= 1:
+#            if int(version[0]) <= 14 and int(version[1]) <= 1:
+            if True:
 
                 data = dev.rpc.get_config(options={'format': 'xml'}, filter_xml='routing-options/flow')
 
@@ -517,8 +518,8 @@ if __name__ == '__main__':
     webapp.api.frt = Frt(my_dev=my_dev)
     webapp.api.frct = Frtc(my_dev=my_dev)
     webapp.api.frft = Frft(my_dev=my_dev)
-    cherrypy.config.update({'log.screen': False,
+    cherrypy.config.update({'log.screen': True,
                             'server.socket_host': '0.0.0.0',
-                            'server.socket_port': 8080,
+                            'server.socket_port': 8088,
                             })
     cherrypy.quickstart(webapp, '/', conf)

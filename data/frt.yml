@@ -10,6 +10,7 @@ FlowRoutesTable:
  rpc: get-route-information
  args:
   extensive: True
+  active-path: True
   table: 'inetflow.0'
  args_key: table
  item: route-table/rt

@@ -297,45 +297,55 @@ class MyDev(object):
 #            if int(version[0]) <= 14 and int(version[1]) <= 1:
             if True:
 
-                data = dev.rpc.get_config(options={'format': 'xml'}, filter_xml='routing-options/flow')
+                # Retrieving all routing-options so we can get both v4 and v6.  Might also work for VRFs
+                data = dev.rpc.get_config(options={'format': 'xml'}, filter_xml='routing-options')
 
-                for route in data.iter('route'):
-                    my_list = list()
+                # iterate only over <flow> children. Appears to enter into multiple levels implicitly
+                for routes in data.iter('flow'):
+                    for route in routes.iter('route'):
+                        my_list = list()
 
-                    for item in route:
+                        for item in route:
 
-                        if 'name' in item.tag:
-                            my_list.append(item.text)
-                            self.flow_config[item.text] = {}
+                            if 'name' in item.tag:
+                                my_list.append(item.text)
+                                self.flow_config[item.text] = {}
 
-                        elif 'match' in item.tag:
-                            tag = None
+                            elif 'match' in item.tag:
+                                tag = None
 
-                            for child in item.iterchildren():
+                                for child in item.iterchildren():
 
-                                if 'destination-port' in child.tag:
-                                    tag = 'dstPort'
-                                elif 'source-port' in child.tag:
-                                    tag = 'srcPort'
-                                elif 'destination' in child.tag:
-                                    tag = 'dstPrefix'
-                                elif 'source' in child.tag:
-                                    tag = 'srcPrefix'
-                                elif 'protocol' in child.tag:
-                                    tag = 'protocol'
+                                    if 'destination-port' in child.tag:
+                                        tag = 'dstPort'
+                                    elif 'source-port' in child.tag:
+                                        tag = 'srcPort'
+                                    elif 'destination' in child.tag:
+                                        tag = 'dstPrefix'
+                                    elif 'source' in child.tag:
+                                        tag = 'srcPrefix'
+                                    elif 'protocol' in child.tag:
+                                        tag = 'protocol'
+                                    
+                                    # v6 flow routes have a <prefix> child inside src and dst items
+                                    # this grabs the value and puts it in child.txt
+                                    if tag in ['srcPrefix', 'dstPrefix']:
+                                        for grandchild in child.iterchildren():
+                                            if 'prefix' in grandchild.tag:
+                                                child.text = grandchild.text
+                                                
+                                    self.flow_config[my_list[0]][tag] = child.text
 
-                                self.flow_config[my_list[0]][tag] = child.text
+                            elif 'then' in item.tag:
 
-                        elif 'then' in item.tag:
+                                _action = dict()
 
-                            _action = dict()
+                                for child in item.iterchildren():
 
-                            for child in item.iterchildren():
+                                    for value in child.iter():
+                                        _action[child.tag] = {'value': value.text}
 
-                                for value in child.iter():
-                                    _action[child.tag] = {'value': value.text}
-
-                                self.flow_config[my_list[0]]['action'] = _action
+                                    self.flow_config[my_list[0]]['action'] = _action
 
                 return True, self.flow_config
 

@@ -119,6 +119,7 @@ $(document).ready(function () {
 
                         return_data.push({
                             'router': flow.router,
+                            'vrf': flow.vrf,
                             'term': flow.term,
                             'dstPrefix': flow.destination[0],
                             'dstPort': flow.destination[3],
@@ -145,6 +146,10 @@ $(document).ready(function () {
             "columns": [
                 {
                     "data": "router",
+                    "defaultContent": ""
+                },
+                {
+                    "data": "vrf",
                     "defaultContent": ""
                 },
                 {
@@ -202,6 +207,7 @@ $(document).ready(function () {
 
                         return_data.push({
                             'name': rname,
+                            'vrf': filter.vrf,
                             'dstPrefix': filter.data[0],
                             'dstPort': filter.data[3],
                             'srcPrefix': filter.data[1],
@@ -221,6 +227,10 @@ $(document).ready(function () {
         "columns": [
             {
                 "data": "name",
+                "defaultContent": ""
+            },
+            {
+                "data": "vrf",
                 "defaultContent": ""
             },
             {

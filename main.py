@@ -223,7 +223,7 @@ class MyDev(object):
 
                             if hex_dig not in self.flow_active:
 
-                                self.flow_active[hex_dig] = {'router': name, 'term': flow.term, 'destination': destination,
+                                self.flow_active[hex_dig] = {'router': name, 'vrf': flowtable, 'term': flow.term, 'destination': destination,
                                                              'commAction': commAction, 'krtAction': krt_actions,
                                                              'age': str(_age['current']),
                                                              'hash': hex_dig, 'status': 'new'}
@@ -273,7 +273,7 @@ class MyDev(object):
                                     _item = item.split('=')
                                     data[didx] = _item[1] if len(_item) > 1 else _item[0]
 
-                                self.filter_active[name].append({'data': data, 'packet_count': filter.packet_count,
+                                self.filter_active[name].append({'vrf': table, 'data': data, 'packet_count': filter.packet_count,
                                                                  'byte_count': filter.byte_count})
 
             return True, self.filter_active

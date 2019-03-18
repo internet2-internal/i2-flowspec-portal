@@ -61,6 +61,7 @@ $(document).ready(function () {
 
                      return_data.push({
                         'name': name,
+                        'vrf': flow.vrf,
                         'dstPrefix': flow.dstPrefix,
                         'dstPort': flow.dstPort,
                         'srcPrefix': flow.srcPrefix,
@@ -75,6 +76,10 @@ $(document).ready(function () {
         "columns": [
             {
                 "data": "name",
+                "defaultContent": ""
+            },
+            {
+                "data": "vrf",
                 "defaultContent": ""
             },
             {

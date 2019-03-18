@@ -382,6 +382,8 @@ function flowRouteAddNewConfigEventHandler(){
             data.protocol = $('#selectProtocol').val();
         }
 
+        data.vrf = $('#selectVrf').val();
+
         data.action = $('#selectAddNewFlowAction').val();
 
         if (data.action == 'community') {

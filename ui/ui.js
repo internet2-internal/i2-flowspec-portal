@@ -62,6 +62,7 @@ $(document).ready(function () {
                      return_data.push({
                         'name': name,
                         'vrf': flow.vrf,
+                        'family': flow.family,
                         'dstPrefix': flow.dstPrefix,
                         'dstPort': flow.dstPort,
                         'srcPrefix': flow.srcPrefix,
@@ -80,6 +81,10 @@ $(document).ready(function () {
             },
             {
                 "data": "vrf",
+                "defaultContent": ""
+            },
+            {
+                "data": "family",
                 "defaultContent": ""
             },
             {
@@ -125,6 +130,7 @@ $(document).ready(function () {
                         return_data.push({
                             'router': flow.router,
                             'vrf': flow.vrf,
+                            'family': flow.family,
                             'term': flow.term,
                             'dstPrefix': flow.destination[0],
                             'dstPort': flow.destination[3],
@@ -155,6 +161,10 @@ $(document).ready(function () {
                 },
                 {
                     "data": "vrf",
+                    "defaultContent": ""
+                },
+                {
+                    "data": "family",
                     "defaultContent": ""
                 },
                 {
@@ -213,6 +223,7 @@ $(document).ready(function () {
                         return_data.push({
                             'name': rname,
                             'vrf': filter.vrf,
+                            'family': filter.family,
                             'dstPrefix': filter.data[0],
                             'dstPort': filter.data[3],
                             'srcPrefix': filter.data[1],
@@ -236,6 +247,10 @@ $(document).ready(function () {
             },
             {
                 "data": "vrf",
+                "defaultContent": ""
+            },
+            {
+                "data": "family",
                 "defaultContent": ""
             },
             {
@@ -381,8 +396,12 @@ function flowRouteAddNewConfigEventHandler(){
         if ($('#selectProtocol').val()) {
             data.protocol = $('#selectProtocol').val();
         }
-
-        data.vrf = $('#selectVrf').val();
+        if ($('#selectVrf').val()) {
+            data.vrf = $('#selectVrf').val();
+        }
+        if ($('#selectFamily').val()) {
+            data.family = $('#selectFamily').val();
+        }
 
         data.action = $('#selectAddNewFlowAction').val();
 
@@ -415,6 +434,12 @@ function flowRouteModBtnEventHandler(){
         if ($('#selectModProtocol').val()) {
             data.protocol = $('#selectModProtocol').val();
         }
+        if ($('#selectModVrf').val()) {
+            data.vrf = $('#selectModVrf').val();
+        }
+        if ($('#selectModFamily').val()) {
+            data.family = $('#selectModFamily').val();
+        }
         if ($('#selectModFlowAction').val()) {
             data.action = $('#selectModFlowAction').val();
         }
@@ -437,6 +462,8 @@ function flowRouteModModalBtnEventHandler(){
         $("#inputModDstPrefix").val(rowData.dstPrefix);
         $("#inputModSrcPrefix").val(rowData.srcPrefix);
         $("#selectModProtocol").val(rowData.protocol);
+        $("#selectModVrf").val(rowData.vrf);
+        $("#selectModFamily").val(rowData.family);
         $("#inputModDstPort").val(rowData.dstPort);
         $("#inputModSrcPort").val(rowData.srcPort);
 
@@ -474,7 +501,7 @@ function flowRouteDelBtnEventHandler(){
     $('#flowDelBtn').click( function () {
         var table = $('#t_flow_config').DataTable();
         var rowData = table.row( '.selected' ).data();
-        delFlowRouteConfig(rowData.name);
+        delFlowRouteConfig(rowData);
     });
 }
 
@@ -541,12 +568,12 @@ function modFlowRouteConfig(flowRouteData) {
     });
 }
 
-function delFlowRouteConfig(flowRouteName){
+function delFlowRouteConfig(flowRouteData){
 
     $.ajax({
         url: '/api?action=del',
         type: 'POST',
-        data: JSON.stringify({"flowRouteName": flowRouteName}),
+        data: JSON.stringify(flowRouteData),
         cache: false,
         processData: true,
         dataType: 'json',

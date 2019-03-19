@@ -79,6 +79,7 @@
                         <tr>
                             <th>Name</th>
                             <th>VRF</th>
+                            <th>Family</th>
                             <th>Destination Prefix</th>
                             <th>Source Prefix</th>
                             <th>Protocol</th>
@@ -104,6 +105,7 @@
                         <tr>
                             <th>Router</th>
                             <th>VRF</th>
+                            <th>Family</th>
                             <th>Name</th>
                             <th>Destination Prefix</th>
                             <th>Source Prefix</th>
@@ -132,6 +134,7 @@
                         <tr>
                             <th>Router</th>
                             <th>VRF</th>
+                            <th>Family</th>
                             <th>Destination Prefix</th>
                             <th>Source Prefix</th>
                             <th>Protocol</th>
@@ -206,6 +209,24 @@
                                    placeholder="My New Flow Route">
                         </div>
                     </div>
+                    <div class="form-group row" id="fg_vrf">
+                        <label for="selectVrf" class="col-sm-2 col-form-label">VRF</label>
+                        <div class="col-sm-3">
+                            <select class="form-control" id="selectVrf">
+                                <option selected="selected">default</option>
+                                <option>trcps</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row" id="fg_family">
+                        <label for="selectFamily" class="col-sm-2 col-form-label">Family</label>
+                        <div class="col-sm-3">
+                            <select class="form-control" id="selectFamily">
+                                <option selected="selected">v4</option>
+                                <option>v6</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="form-group row">
                         <label for="inputSrcPrefix" class="col-sm-2 col-form-label">Source Prefix</label>
                         <div class="col-sm-3">
@@ -251,14 +272,6 @@
                             </select>
                         </div>
                     </div>
-                    <div class="form-group row" id="fg_vrf">
-                        <label for="selectVrf" class="col-sm-2 col-form-label">VRF</label>
-                        <div class="col-sm-3">
-                            <select class="form-control" id="selectVrf">
-                                <option>re</option>
-                                <option>trcps</option>
-                            </select>
-                        </div>
                 </form>
             </div>
             <div class="modal-footer">
@@ -285,6 +298,24 @@
                         <label for="inputFlowRouteName" class="col-sm-2 col-form-label">Flow Route Name</label>
                         <div class="col-sm-4">
                             <input type="text" class="form-control" id="inputModFlowRouteName" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group row" id="fg_mod_vrf">
+                        <label for="selectModVrf" class="col-sm-2 col-form-label">VRF</label>
+                        <div class="col-sm-3">
+                            <select class="form-control" id="selectModVrf">
+                                <option>default</option>
+                                <option>trcps</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row" id="fg_mod_family">
+                        <label for="selectModFamily" class="col-sm-2 col-form-label">Family</label>
+                        <div class="col-sm-3">
+                            <select class="form-control" id="selectModFamily">
+                                <option>v4</option>
+                                <option>v6</option>
+                            </select>
                         </div>
                     </div>
                     <div class="form-group row">

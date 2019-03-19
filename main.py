@@ -47,13 +47,14 @@ class MyDev(object):
 
     def addNewFlowRoute(self, flowRouteData=None):
 
+        if flowRouteData['vrf'] == 'default':
+            flowRouteData.pop('vrf', None)
+
         env = Environment(autoescape=False,
                           loader=FileSystemLoader('./template'), trim_blocks=False, lstrip_blocks=False)
         template = env.get_template('set-flow-route.conf')
-
-        if flowRouteData['vrf'] == 'default':
-            flowRouteData.pop('vrf', None)
         #print template.render(flowRouteData)
+
 
         my_router = None
         for router in self.routers:
@@ -86,6 +87,14 @@ class MyDev(object):
         return True, 'Successfully added new flow route'
 
     def modFlowRoute(self, flowRouteData=None):
+
+        if flowRouteData['vrf'] == 'default':
+            flowRouteData.pop('vrf', None)
+
+        env = Environment(autoescape=False,
+                          loader=FileSystemLoader('./template'), trim_blocks=False, lstrip_blocks=False)
+        template = env.get_template('mod-flow-route.conf')
+        print template.render(flowRouteData)
 
         my_router = None
         for router in self.routers:
@@ -399,18 +408,20 @@ class MyDev(object):
                 return True, self.flow_config
 
             else:
-                options = dev.rpc.get_config(options={'format': 'json'}, filter_xml='routing-options')
-                instances = dev.rpc.get_config(options={'format': 'json'}, filter_xml='routing-instances')
-
-                data = options['configuration']
-                data.update(instances['configuration'])
-
                 for vrf in self.vrfs:
                     family = ''
                     if vrf == 'default':
-                        _vrf_data = data['routing-options']
+                        try:
+                            options = dev.rpc.get_config(options={'format': 'json'}, filter_xml='routing-options')
+                        except IndexError as error:
+                            print(error)
+                        _vrf_data = options['configuration']['routing-options']
                     else:
-                        for instance in data['routing-instances']['instance']:
+                        try:
+                            instances = dev.rpc.get_config(options={'format': 'json'}, filter_xml='routing-instances')
+                        except IndexError as error:
+                            print(error)
+                        for instance in instances['configuration']['routing-instances']['instance']:
                             if instance['name'] == vrf:
                                 _vrf_data = instance['routing-options']
 

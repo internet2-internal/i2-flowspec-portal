@@ -31,6 +31,7 @@ from jnpr.junos import Device
 from jnpr.junos.exception import ConfigLoadError, CommitError
 from data.fr import FlowRoutesTable, FlowFilterTable
 
+env = Environment(loader=FileSystemLoader('ui'))
 
 class MyDev(object):
 
@@ -480,13 +481,15 @@ class MyDev(object):
             self.routers = config['routers']
             self.vrfs = config['vrfs']
 
-
 class BGPFlow(object):
 
     @cherrypy.expose
     def index(self):
-        return open('ui/index.html', 'r')
-
+        with open('ui/config.yml', 'r') as fp:
+            configvrf = yaml.load(fp)
+            vrflist = configvrf['vrfs']
+            tmpl = env.get_template('index.html')
+            return tmpl.render(first_option=vrflist[0], second_option=vrflist[1])
 
 @cherrypy.expose
 class BGPFlowWS(object):

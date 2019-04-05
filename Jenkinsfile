@@ -4,8 +4,9 @@ pipeline {
         stage('build') {
             steps {
                 sh 'python --version'
-                sh 'whoami; pwd; env'
-                sh 'pip install -r requirements.txt'
+                sh 'pwd'
+                sh 'env'
+                sh 'pip install --user -r requirements.txt'
             }
         }
     }

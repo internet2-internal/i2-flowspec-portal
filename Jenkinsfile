@@ -6,7 +6,8 @@ pipeline {
                 sh 'python --version'
                 sh 'pwd'
                 sh 'env'
-                sh 'pip install --user -r requirements.txt'
+                sh 'cat /proc/1/cgroup'
+#                sh 'pip install --user -r requirements.txt'
             }
         }
     }

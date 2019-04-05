@@ -7,7 +7,7 @@ pipeline {
                 sh 'pwd'
                 sh 'env'
                 sh 'cat /proc/1/cgroup'
-#                sh 'pip install --user -r requirements.txt'
+//                sh 'pip install --user -r requirements.txt'
             }
         }
     }

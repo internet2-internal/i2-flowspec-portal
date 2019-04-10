@@ -94,7 +94,7 @@ class MyDev(object):
         env = Environment(autoescape=False,
                           loader=FileSystemLoader('./template'), trim_blocks=False, lstrip_blocks=False)
         template = env.get_template('mod-flow-route.conf')
-        print template.render(flowRouteData)
+        #print(template.render(flowRouteData))
 
         my_router = None
         for router in self.routers:
@@ -218,11 +218,19 @@ class MyDev(object):
                                 _age['current'] = datetime.timedelta(hours=int(ms[0]), minutes=int(ms[1]),
                                                                      seconds=int(ms[2]))
                             else:
-                                pattern = r'(.*)\s(.*?):(.*?):(.*)'
+                                pattern = r'(.*w)?(.*)\s(.*?):(.*?):(.*)'
                                 regex = re.compile(pattern)
                                 age = re.findall(regex, flow.age)
-                                _age['current'] = datetime.timedelta(days=int(age[0][0][:-1]), hours=int(age[0][1]),
-                                                                     minutes=int(age[0][2]), seconds=int(age[0][3]))
+                                if age[0][0][:-1] is '':
+                                    weeks = 0
+                                else:
+                                    weeks = int(age[0][0][:-1])
+                                _age['current'] = datetime.timedelta(
+                                                                    weeks=weeks,
+                                                                    days=int(age[0][1][:-1]), 
+                                                                    hours=int(age[0][2]),
+                                                                    minutes=int(age[0][3]), 
+                                                                    seconds=int(age[0][4]))
 
                             pattern = r'([^\s]+)'
                             regex = re.compile(pattern)

@@ -70,7 +70,7 @@ class MyDev(object):
                 cu = Config(dev)
                 cu.lock()
 
-                cu.load(template_path='template/set-flow-route.conf', template_vars=flowRouteData, merge=True)
+                cu.load(template_path='template/set-flow-route.conf', template_vars=flowRouteData)
                 cu.commit()
                 cu.unlock()
 
@@ -93,7 +93,7 @@ class MyDev(object):
 
         env = Environment(autoescape=False,
                           loader=FileSystemLoader('./template'), trim_blocks=False, lstrip_blocks=False)
-        template = env.get_template('mod-flow-route.conf')
+        template = env.get_template('set-flow-route.conf')
         #print(template.render(flowRouteData))
 
         my_router = None
@@ -108,7 +108,7 @@ class MyDev(object):
             try:
                 cu = Config(dev)
                 cu.lock()
-                cu.load(template_path='template/mod-flow-route.conf', template_vars=flowRouteData)
+                cu.load(template_path='template/set-flow-route.conf', template_vars=flowRouteData)
                 cu.commit()
                 cu.unlock()
 
@@ -198,11 +198,11 @@ class MyDev(object):
 
                         for flow in frt:
 
-                            destination = flow.destination.split(',')
+                            destination = self.parseFlow(flow.destination)
 
-                            for index, item in enumerate(destination):
-                                _item = item.split('=')
-                                destination[index] = _item[1] if len(_item) > 1 else _item[0]
+                            # for index, item in enumerate(destination):
+                            #     _item = item.split('=')
+                            #     destination[index] = _item[1] if len(_item) > 1 else _item[0]
 
                             hash_object = hashlib.sha512(b'{0}{1}'.format(str(destination), str(value['ip'])))
                             hex_dig = hash_object.hexdigest()
@@ -322,11 +322,11 @@ class MyDev(object):
 
                             for filter in frft:
 
-                                data = filter.name.split(',')
+                                data = self.parseFlow(filter.name)
 
-                                for didx, item in enumerate(data):
-                                    _item = item.split('=')
-                                    data[didx] = _item[1] if len(_item) > 1 else _item[0]
+                                # for didx, item in enumerate(data):
+                                #     _item = item.split('=')
+                                #     data[didx] = _item[1] if len(_item) > 1 else _item[0]
 
                                 _vrf = table.split('_')
                                 family = ''
@@ -475,6 +475,26 @@ class MyDev(object):
                                         })
 
                 return True, self.flow_config
+
+    def parseFlow(self, flow=None):
+        _flow = flow.split(',')
+        data = dict()
+
+        data['dst'] = _flow[0]
+        data['src'] = _flow[1]
+        key = ''
+
+        for counter,item in enumerate(_flow):
+          if counter == 0 or counter == 1:
+            continue
+          _item = re.split('=|:', item)
+          if _item[0] is not '':
+            key = _item[0]
+            data[key] = [_item[1]]
+          else:
+            data[key].append(_item[1])
+
+        return data
 
     def save_settings(self, dev_user=None, dev_pw=None, routers=None, age_out_interval=None):
 

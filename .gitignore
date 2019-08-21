@@ -110,3 +110,4 @@ group_vars/vmware
 *.vmdk
 *.mf
 *.ovf
+.vscode

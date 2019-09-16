@@ -309,7 +309,7 @@ class MyDev(object):
                                                                           'age': str(_age['current'])})
 
                                 except KeyError as ke:
-                                    return False, ke.message
+                                    return False, ke
 
         return True, self.flow_active
 

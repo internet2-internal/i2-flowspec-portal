@@ -1,0 +1,9 @@
+[Unit]
+Description=Internet2 Flowspec Portal
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env python3 main.py
+
+[Install]
+WantedBy=multi-user.target

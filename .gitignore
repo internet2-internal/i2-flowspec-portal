@@ -103,11 +103,5 @@ pip-selfcheck.json
 *.retry
 *.swp
 
-.retry
-group_vars/vmware
-*.ova
-*.iso
-*.vmdk
-*.mf
-*.ovf
 .vscode
+ui/config.yml

@@ -32,7 +32,6 @@ $(document).ready(function () {
     flowRouteModModalBtnEventHandler();
     flowRouteModBtnEventHandler();
     flowRouteDelBtnEventHandler();
-    saveSettingsBtnEventHandler();
 
     var t_flow_config = $('#t_flow_config').DataTable({
         'ajax'       : {
@@ -619,39 +618,4 @@ function getActiveFlowFilter(pollInterval){
         t.ajax.reload()
     }
     setTimeout(poll, pollInterval);
-}
-
-function saveSettingsBtnEventHandler(){
-
-    $("#saveDevSettingsBtn").on( "click", function() {
-
-        var data = new Object();
-
-        data.user = $('#inputDevUser').val();
-        data.password = $('#inputDevPassword').val();
-        data.ip = $('#inputDevIP').val();
-        data.age_out_interval = $('#inputAgeOutInterval').val();
-        ageOutInterval = $('#inputAgeOutInterval').val();
-        pollInterval = $('#inputPollInterval').val();
-
-        saveSettings(data);
-    });
-}
-
-function saveSettings(settings){
-
-    $.ajax({
-        url: '/api?action=save',
-        type: 'POST',
-        data: JSON.stringify(settings),
-        cache: false,
-        processData: true,
-        dataType: 'json',
-        contentType: 'application/json',
-        success: function (response) {
-        },
-        error : function (data, errorText) {
-            $("#errormsg").html(errorText).show();
-        }
-    });
 }

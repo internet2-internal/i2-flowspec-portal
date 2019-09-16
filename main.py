@@ -18,10 +18,11 @@
 #
 
 
-import os
 import cherrypy
-import hashlib
 import datetime
+import hashlib
+import logging
+import os
 import yaml
 import re
 
@@ -496,18 +497,6 @@ class MyDev(object):
 
         return data
 
-    def save_settings(self, dev_user=None, dev_pw=None, routers=None, age_out_interval=None):
-
-        self.dev_user = dev_user
-        self.dev_pw = dev_pw
-        self.age_out_interval = age_out_interval
-        # self.routers = routers
-
-        # with open('ui/config.yml', 'w') as fp:
-        #    config = {'dev_user': self.dev_user, 'dev_pw': self.dev_pw, 'routers': self.routers,
-        #              'age_out_interval': self.age_out_interval}
-        #    yaml.safe_dump(config, fp, default_flow_style=False)
-
     def load_settings(self):
 
         with open('ui/config.yml', 'r') as fp:
@@ -561,13 +550,6 @@ class BGPFlowWS(object):
             input_json = cherrypy.request.json
             resp = self.my_dev.delFlowRoute(flowRouteData=input_json)
             return resp
-
-        elif action == 'save':
-
-            input_json = cherrypy.request.json
-            self.my_dev.save_settings(dev_user=input_json['user'], dev_pw=input_json['password'],
-                                      age_out_interval=input_json['age_out_interval'])
-            return True, 'Successfully saved configuration settings'
 
         else:
             return False, 'Action not defined'

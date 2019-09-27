@@ -449,9 +449,10 @@ class MyDev(object):
 
                     for table in ['inet', 'inet6']:
                         if table == 'inet6':
-                            if 'flow' in _vrf_data['rib'][0]:
-                                _data = _vrf_data['rib'][0]['flow']
-                                family = 'v6'
+                            if 'rib' in _vrf_data:
+                                if 'flow' in _vrf_data['rib'][0]:
+                                    _data = _vrf_data['rib'][0]['flow']
+                                    family = 'v6'
                         else:
                             if 'flow' in _vrf_data:
                                 _data = _vrf_data['flow']

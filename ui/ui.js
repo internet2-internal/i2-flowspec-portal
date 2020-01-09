@@ -44,6 +44,23 @@ $(document).ready(function () {
 
                 var return_data = new Array();
 
+                selectVrf = document.getElementById('selectVrf');
+                selectModVrf = document.getElementById('selectModVrf');
+
+                $.each( response[2], function( index, value ) {
+                    var opt = document.createElement('option');
+                    opt.text = value;
+                    opt.value = value;
+                    selectVrf.appendChild(opt);
+                  });
+
+                  $.each( response[2], function( index, value ) {
+                    var opt = document.createElement('option');
+                    opt.text = value;
+                    opt.value = value;
+                    selectModVrf.appendChild(opt);
+                  });
+
                 $.each( response[1], function( name, flow ) {
 
                     var action_val = new Array();

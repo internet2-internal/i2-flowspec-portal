@@ -431,6 +431,8 @@ class MyDev(object):
 
             else:
                 for vrf in self.vrfs:
+                    _vrf_data = dict()
+                    _data = dict()
                     family = ''
                     if vrf == 'default':
                         try:
@@ -489,7 +491,7 @@ class MyDev(object):
                                         'srcPrefix': route['match']['source'] if 'source' in route['match'] else None
                                         })
 
-                return True, self.flow_config
+                return True, self.flow_config, self.vrfs
 
     def parseFlow(self, flow=None):
         _flow = flow.split(',')

@@ -36,7 +36,7 @@ $(document).ready(function () {
     var t_flow_config = $('#t_flow_config').DataTable({
         'ajax'       : {
             "type"   : "POST",
-            "url"    : "/api/frct",
+            "url"    : "api/frct",
             "contentType": "application/json",
             "processData": true,
             "dataType": "json",
@@ -133,7 +133,7 @@ $(document).ready(function () {
 
             'ajax'       : {
                 "type"   : "POST",
-                "url"    : "/api/frt",
+                "url"    : "api/frt",
                 "contentType": "application/json",
                 "processData": true,
                 "dataType": "json",
@@ -225,7 +225,7 @@ $(document).ready(function () {
 
         'ajax'       : {
             "type"   : "POST",
-            "url"    : "/api/frft",
+            "url"    : "api/frft",
             "contentType": "application/json",
             "processData": true,
             "dataType": "json",
@@ -524,7 +524,7 @@ function flowRouteDelBtnEventHandler(){
 function addNewFlowRouteConfig(flowRouteData) {
 
     $.ajax({
-        url: '/api?action=add',
+        url: 'api?action=add',
         type: 'POST',
         data: JSON.stringify(flowRouteData),
         cache: false,
@@ -559,7 +559,7 @@ function addNewFlowRouteConfig(flowRouteData) {
 function modFlowRouteConfig(flowRouteData) {
 
     $.ajax({
-        url: '/api?action=mod',
+        url: 'api?action=mod',
         type: 'POST',
         data: JSON.stringify(flowRouteData),
         cache: false,
@@ -587,7 +587,7 @@ function modFlowRouteConfig(flowRouteData) {
 function delFlowRouteConfig(flowRouteData){
 
     $.ajax({
-        url: '/api?action=del',
+        url: 'api?action=del',
         type: 'POST',
         data: JSON.stringify(flowRouteData),
         cache: false,

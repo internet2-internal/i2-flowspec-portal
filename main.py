@@ -78,7 +78,8 @@ class MyDev(object):
                 cu.lock()
 
                 cu.load(template_path='template/set-flow-route.conf', template_vars=flowRouteData)
-                cu.commit()
+                comment = 'Flow Route added: {}'.format(flowRouteData['flowRouteName'])
+                cu.commit(comment=comment)
                 cu.unlock()
                 logger.info('Flow Route added ' + str(flowRouteData))
 
@@ -121,7 +122,8 @@ class MyDev(object):
                 cu = Config(dev)
                 cu.lock()
                 cu.load(template_path='template/set-flow-route.conf', template_vars=flowRouteData)
-                cu.commit()
+                comment = 'Flow Route modified: {}'.format(flowRouteData['flowRouteName'])
+                cu.commit(comment=comment)
                 cu.unlock()
                 logger.info('Flow Route modified ' + str(flowRouteData))
 
@@ -162,7 +164,8 @@ class MyDev(object):
                 cu = Config(dev)
                 cu.lock()
                 cu.load(template_path='template/delete-flow-route.conf', template_vars=flowRouteData, merge=True)
-                cu.commit()
+                comment = 'Flow Route deleted: {}'.format(flowRouteData['flowRouteName'])
+                cu.commit(comment=comment)
                 cu.unlock()
                 logger.info('Flow Route deleted ' + str(flowRouteData))
 

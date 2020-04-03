@@ -70,6 +70,7 @@ $(document).ready(function () {
                         'srcPrefix': flow.srcPrefix,
                         'srcPort': flow.srcPort,
                         'protocol': flow.protocol,
+                        'fragment': flow.fragment,
                         'action': action_val
                         })
                 });
@@ -99,6 +100,10 @@ $(document).ready(function () {
             },
             {
                 "data": "protocol",
+                "defaultContent": ""
+            },
+            {
+                "data": "fragment",
                 "defaultContent": ""
             },
             {
@@ -139,6 +144,7 @@ $(document).ready(function () {
                             'srcPrefix': flow.destination.src,
                             'srcPort': flow.destination.srcport,
                             'protocol': flow.destination.proto,
+                            'fragment': flow.destination.fragment,
                             'krtAction': flow.krtAction,
                             'commAction': flow.commAction,
                             'age': flow.age
@@ -186,6 +192,9 @@ $(document).ready(function () {
                     "defaultContent": ""
                 },
                 {
+                    "data": "fragment",
+                    "defaultContent": ""
+                },                {
                     "data": "dstPort",
                     "defaultContent": ""
                 },
@@ -231,6 +240,7 @@ $(document).ready(function () {
                             'srcPrefix': filter.data.src,
                             'srcPort': filter.data.srcport,
                             'protocol': filter.data.proto,
+                            'fragment': filter.data.fragment,
                             'packetCount': filter.packet_count,
                             'byteCount': filter.byte_count
                         })
@@ -265,6 +275,10 @@ $(document).ready(function () {
             },
             {
                 "data": "protocol",
+                "defaultContent": ""
+            },
+            {
+                "data": "fragment",
                 "defaultContent": ""
             },
             {
@@ -398,6 +412,9 @@ function flowRouteAddNewConfigEventHandler(){
         if ($('#selectProtocol').val()) {
             data.protocol = $('#selectProtocol').val();
         }
+        if ($('#selectFragment').val()) {
+            data.fragment = $('#selectFragment').val();
+        }
         if ($('#selectVrf').val()) {
             data.vrf = $('#selectVrf').val();
         }
@@ -436,6 +453,9 @@ function flowRouteModBtnEventHandler(){
         if ($('#selectModProtocol').val()) {
             data.protocol = $('#selectModProtocol').val();
         }
+        if ($('#selectModFragment').val()) {
+            data.fragment = $('#selectModFragment').val();
+        }
         if ($('#selectModVrf').val()) {
             data.vrf = $('#selectModVrf').val();
         }
@@ -464,6 +484,7 @@ function flowRouteModModalBtnEventHandler(){
         $("#inputModDstPrefix").val(rowData.dstPrefix);
         $("#inputModSrcPrefix").val(rowData.srcPrefix);
         $("#selectModProtocol").val(rowData.protocol);
+        $("#selectModFragment").val(rowData.fragment);
         $("#selectModVrf").val(rowData.vrf);
         $("#selectModFamily").val(rowData.family);
         $("#inputModDstPort").val(rowData.dstPort);

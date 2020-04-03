@@ -81,6 +81,7 @@
                             <th>Destination Prefix</th>
                             <th>Source Prefix</th>
                             <th>Protocol</th>
+                            <th>Fragment</th>
                             <th>Destination Port</th>
                             <th>Source Port</th>
                             <th>Action</th>
@@ -108,6 +109,7 @@
                             <th>Destination Prefix</th>
                             <th>Source Prefix</th>
                             <th>Protocol</th>
+                            <th>Fragment</th>
                             <th>Destination Port</th>
                             <th>Source Port</th>
                             <th>KRT Action</th>
@@ -136,6 +138,7 @@
                             <th>Destination Prefix</th>
                             <th>Source Prefix</th>
                             <th>Protocol</th>
+                            <th>Fragment</th>
                             <th>Destination Port</th>
                             <th>Source Port</th>
                             <th>Packet Count</th>
@@ -217,6 +220,18 @@
                                 <option>tcp</option>
                                 <option>udp</option>
                                 <option>icmp</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row" id="fg_fragment">
+                        <label for="selectFragment" class="col-sm-2 col-form-label">Fragment</label>
+                        <div class="col-sm-3">
+                            <select multiple class="form-control" id="selectFragment">
+                                <option>dont-fragment</option>
+                                <option>first-fragment</option>
+                                <option>is-fragment</option>
+                                <option>last-fragment</option>
+                                <option>not-a-fragment</option>
                             </select>
                         </div>
                     </div>
@@ -306,6 +321,18 @@
                                 <option>tcp</option>
                                 <option>udp</option>
                                 <option>icmp</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row" id="fg_fragment">
+                        <label for="selectFragment" class="col-sm-2 col-form-label">Fragment</label>
+                        <div class="col-sm-3">
+                            <select multiple class="form-control" id="selectFragment">
+                                <option>dont-fragment</option>
+                                <option>first-fragment</option>
+                                <option>is-fragment</option>
+                                <option>last-fragment</option>
+                                <option>not-a-fragment</option>
                             </select>
                         </div>
                     </div>

@@ -428,6 +428,8 @@ class MyDev(object):
                                             tag = 'srcPrefix'
                                         elif 'protocol' in child.tag:
                                             tag = 'protocol'
+                                        elif 'fragment' in child.tag:
+                                            tag = 'fragment'
                                         
                                         # v6 flow routes have a <prefix> child inside src and dst items
                                         # this grabs the value and puts it in child.txt
@@ -505,6 +507,7 @@ class MyDev(object):
                                         'vrf': vrf,
                                         'family': family,
                                         'protocol': route['match']['protocol'] if 'protocol' in route['match'] else None,
+                                        'fragment': route['match']['fragment'] if 'fragment' in route['match'] else None,
                                         'dstPort': route['match']['destination-port'] if 'destination-port' in route[
                                             'match'] else None,
                                         'srcPort': route['match']['source-port'] if 'source-port' in route['match'] else None,
